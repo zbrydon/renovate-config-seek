@@ -1,0 +1,74 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    ":dependencyDashboard",
+    ":prHourlyLimit2",
+    ":rebaseStalePrs",
+    ":renovatePrefix",
+    ":semanticCommits",
+    ":timezone(Australia/Melbourne)",
+    "preview:buildkite",
+    "preview:dockerCompose",
+    "docker:pinDigests",
+    "github>seek-oss/renovate-config-seek:internal-shared"
+  ],
+  "packageRules": [
+    {
+      "matchCategories": ["docker"],
+      "commitMessageExtra": "",
+      "group": { "commitMessageTopic": "{{groupName}}" }
+    },
+    {
+      "matchManagers": ["npm"],
+      "matchDepNames": ["@types/node", "node-fetch"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "matchDepNames": ["node"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "matchDepNames": ["!seek-jobs/gantry", "!seek-jobs/automat", "!skuba"],
+      "matchUpdateTypes": ["bump", "digest", "major", "minor", "patch", "pin", "rollback"],
+      "groupName": "all dependencies",
+      "semanticCommitType": "fix"
+    },
+    {
+      "matchManagers": ["buildkite"],
+      "matchDepNames": ["seek-jobs/gantry"],
+
+      "schedule": "after 3:00 am and before 5:00 pm every weekday",
+      "minimumReleaseAge": "1 hour",
+      "updateNotScheduled": true
+    },
+    {
+      "matchManagers": ["buildkite"],
+      "matchDepNames": ["seek-jobs/automat"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "matchManagers": ["buildkite"],
+      "matchDepNames": ["seek-jobs/automat"],
+
+      "schedule": "after 3:00 am and before 5:00 pm every weekday",
+      "minimumReleaseAge": "1 hour",
+      "updateNotScheduled": true
+    },
+    { "matchUpdateTypes": ["lockFileMaintenance"], "automerge": true },
+    {
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "prPriority": 99,
+      "schedule": "before 3:00 am every 2 weeks on Wednesday"
+    }
+  ],
+  "buildkite": { "additionalBranchPrefix": "", "commitMessageExtra": "" },
+  "commitMessageAction": "",
+  "commitMessageExtra": "",
+  "minimumReleaseAge": "3 days",
+  "prConcurrentLimit": 2,
+  "schedule": "before 6:00 am on Monday",
+  "separateMajorMinor": false
+}

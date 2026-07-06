@@ -1,0 +1,16 @@
+pmOnFail: error
+blockExoticSubdeps: true
+ignorePatchFailures: false
+minimumReleaseAge: 4320
+strictDepBuilds: true
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  - semver@6.3.1
+  - '@yarnpkg/libzip@3.2.2'
+verifyDepsBeforeRun: install
+allowBuilds:
+  better-sqlite3: false
+  core-js-pure: false
+  dtrace-provider: false
+  protobufjs: false
+  re2: false

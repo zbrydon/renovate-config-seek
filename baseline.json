@@ -1,0 +1,34 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "branchPrefix": "renovate-",
+  "npmrc": "",
+  "lockFileMaintenance": {
+    "enabled": true
+  },
+  "semanticCommits": "disabled",
+  "commitMessagePrefix": "{{semanticCommitType}}({{semanticCommitScope}}):",
+  "commitMessageAction": "{{#if isPin}}Pin{{else}}{{#if isRollback}}Roll back{{else}}Update{{/if}}{{/if}}",
+  "commitMessageExtra": "to {{#unless isRange}}v{{/unless}}{{#if isMajor}}{{newMajor}}.x{{else}}{{newValue}}{{/if}}",
+  "packageRules": [
+    {
+      "description": "Only SEEK packages are updated by default; disable everything else to reduce noise",
+      "matchPackageNames": [
+        "!/(^((@)?seek|sku|braid-design-system).*)|(.*-(seek|sku|braid-design-system)(-.*|$))/"
+      ],
+      "enabled": false
+    },
+    {
+      "matchDepTypes": ["dependencies"],
+      "rangeStrategy": "auto"
+    },
+    {
+      "matchDepTypes": ["devDependencies"],
+      "rangeStrategy": "replace"
+    },
+    {
+      "matchDepTypes": ["peerDependencies"],
+      "rangeStrategy": "widen"
+    }
+  ]
+}
