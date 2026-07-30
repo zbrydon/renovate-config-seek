@@ -15,12 +15,7 @@
   "scripts": {
     "format": "oxfmt",
     "lint": "oxfmt --check",
-    "test": "pnpm run \"/^test:/\"",
-    "test:baseline": "RENOVATE_CONFIG_FILE=baseline.json renovate-config-validator",
-    "test:default": "RENOVATE_CONFIG_FILE=default.json renovate-config-validator",
-    "test:internal-shared": "RENOVATE_CONFIG_FILE=internal-shared.json renovate-config-validator",
-    "test:non-critical": "RENOVATE_CONFIG_FILE=non-critical.json renovate-config-validator",
-    "test:third-party-major": "RENOVATE_CONFIG_FILE=third-party-major.json renovate-config-validator"
+    "test": "renovate-config-validator baseline.json default.json internal-shared.json non-critical.json third-party-major.json"
   },
   "devDependencies": {
     "oxfmt": "0.57.0",
